@@ -105,11 +105,15 @@ export class Table {
       clockSeconds:this.options.clockSeconds??30,deadlines:Object.fromEntries(this.deadlines)}
   }
   attach(seat:number,ws:WebSocket) {
-    for(const previous of this.clients[seat]) previous.close(4001)
-    this.clients[seat].clear()
-    this.clients[seat].add(ws)
-    ws.on('close',()=>this.clients[seat].delete(ws))
-    void this.run(()=>{if(ws.readyState===WebSocket.OPEN) ws.send(JSON.stringify(this.view(seat)))}).catch(()=>ws.terminate())
+    const clients = this.clients[seat]
+    ws.on('close', () => clients.delete(ws))
+    void this.run(() => {
+      if (ws.readyState !== WebSocket.OPEN) return
+      for (const previous of clients) previous.close(4001)
+      clients.clear()
+      clients.add(ws)
+      ws.send(JSON.stringify(this.view(seat)))
+    }).catch(() => ws.terminate())
     ws.on('message',raw=>{ void this.run(async()=>{
       if(!this.clients[seat].has(ws)) return
       const automated=['bot','model'].includes(String(this.options.seats[seat]))
