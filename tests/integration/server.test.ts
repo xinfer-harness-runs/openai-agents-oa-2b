@@ -214,3 +214,25 @@ test('a protocol seat plays from level two to a match win with three loopback bo
   }
   assert.fail('Match never reached a winner')
 })
+
+test('page documents carry the serving copy’s optional build label', async t => {
+  const previous = process.env.BUILD_LABEL
+  t.after(() => {
+    if (previous === undefined) delete process.env.BUILD_LABEL
+    else process.env.BUILD_LABEL = previous
+  })
+  for (const label of ['OA-2', '', undefined]) {
+    if (label === undefined) delete process.env.BUILD_LABEL
+    else process.env.BUILD_LABEL = label
+    const app = await listen(0, false)
+    try {
+      const response = await fetch(app.url + '/about')
+      assert.equal(response.status, 200)
+      const html = await response.text()
+      const attribute = html.match(/data-build-label="([^"]*)"/)
+      assert.equal(attribute?.[1] ?? '', label ?? '')
+    } finally {
+      await app.close()
+    }
+  }
+})

@@ -26,6 +26,7 @@ The generated password is safe to embed in the server's Postgres connection URL.
 
 | Setting | Purpose |
 | --- | --- |
+| `BUILD_LABEL` | Optional short name shown beside the brand in both languages, such as `oa-2`. |
 | `PUBLIC_ORIGIN` | Public HTTPS address used for invitation links. |
 | `EMAIL_PROVIDER=smtp`, `SMTP_URL`, `EMAIL_FROM` | Enable emailed sign-up codes, password resets and table invitations. Use the SMTP credentials supplied by your mail provider. |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Enable the human check using the key pair registered for the public hostname. |

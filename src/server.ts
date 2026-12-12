@@ -27,6 +27,8 @@ function valid(o:Options) {
     (o.clockSeconds===undefined || Number.isFinite(o.clockSeconds) && o.clockSeconds>0)
 }
 export async function listen(port:number,testMode:boolean) {
+  const labelAttribute = (process.env.BUILD_LABEL ?? '')
+    .replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
   const db=new Database()
   await db.migrate()
   const accounts=new Accounts(db)
@@ -152,7 +154,9 @@ export async function listen(port:number,testMode:boolean) {
         if(asset) {
           const file=await readFile(asset[0])
           res.writeHead(200,{'content-type':asset[1]+'; charset=utf-8'})
-          res.end(file)
+          res.end(asset[1] === 'text/html'
+            ? file.toString('utf8').replace('{{BUILD_LABEL}}', () => labelAttribute)
+            : file)
           return
         }
       }

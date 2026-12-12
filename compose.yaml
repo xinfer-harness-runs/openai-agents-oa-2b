@@ -20,6 +20,7 @@ services:
     environment:
       PORT: "3000"
       DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-guandan}@db:5432/postgres
+      BUILD_LABEL: ${BUILD_LABEL:-}
       AI_MODEL: ${AI_MODEL:-fake}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       EMAIL_PROVIDER: ${EMAIL_PROVIDER:-}
