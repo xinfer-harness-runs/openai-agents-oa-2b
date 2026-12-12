@@ -60,6 +60,8 @@ function Home({ t }: { t: Translate }) {
     </main>
   )
 }
+const buildLabel = document.documentElement.dataset.buildLabel?.trim().toLowerCase()
+
 function App() {
   const [zh, setZh] = useState(
     () => localStorage.getItem('language') === 'zh-CN',
@@ -82,7 +84,9 @@ function App() {
     <>
       <header>
         <a className="brand" href="/">
-          <b aria-hidden="true">♣</b> {t('Guandan', '掼蛋')}
+          <b aria-hidden="true">♣</b>
+          <span>{t('Guandan', '掼蛋')}</span>
+          {buildLabel && <small>{buildLabel}</small>}
         </a>
         <nav>
           <a href="/about">{t('About', '关于')}</a>

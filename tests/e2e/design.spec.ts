@@ -226,3 +226,38 @@ test('R76 verification, refusal and code controls stay in the account sheet', as
     expect((await bounds(nextButton)).width).toBeCloseTo((await bounds(form)).width)
   }
 })
+
+for (const width of [1280, 390]) {
+  test('R75 runtime build label follows the translated brand at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 720 })
+    await page.goto('/')
+    const header = page.getByRole('banner')
+    for (const name of ['Guandan', '掼蛋']) {
+      const brand = header.getByRole('link', { name: name + ' oa-2', exact: true })
+      const label = brand.getByText('oa-2', { exact: true })
+      await expect(label).toBeVisible()
+      await expect(label).toHaveCSS('color', 'rgb(107, 110, 104)')
+      await expect(label).toHaveCSS('font-family', /sans-serif/)
+      const title = await bounds(brand.getByText(name, { exact: true }))
+      const tag = await bounds(label)
+      expect(tag.x).toBeGreaterThanOrEqual(title.x + title.width)
+      expect(tag.y + tag.height / 2).toBeGreaterThan(title.y)
+      expect(tag.y + tag.height / 2).toBeLessThan(title.y + title.height)
+      expect(tag.height).toBeLessThan(title.height)
+      if (name === 'Guandan') await header.getByRole('button', { name: '中文' }).click()
+    }
+    await header.getByRole('link', { name: '关于' }).click()
+    await expect(header.getByRole('link', { name: '掼蛋 oa-2', exact: true })).toBeVisible()
+  })
+}
+
+test('R75 empty build label leaves just the brand name beside the club', async ({ page }) => {
+  await page.route('**/about', async route => {
+    const response = await route.fetch()
+    const body = (await response.text()).replace(/data-build-label="[^"]*"/, 'data-build-label=""')
+    await route.fulfill({ response, body })
+  })
+  await page.goto('/about')
+  const brand = page.getByRole('banner').getByRole('link', { name: 'Guandan', exact: true })
+  await expect(brand).toHaveText(/^♣\s*Guandan$/)
+})

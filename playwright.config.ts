@@ -11,6 +11,6 @@ export default defineConfig({
   webServer: {
     command: 'pnpm start:cluster',
     url: 'http://127.0.0.1:3197/health',
-    env: { TEST_MODE: '1', PORT: '3197' },
+    env: { TEST_MODE: '1', PORT: '3197', BUILD_LABEL: 'OA-2' },
   },
 })

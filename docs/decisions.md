@@ -29,3 +29,4 @@ Decisions made while building, newest last. For each: the date, the decision, an
 - 2026-12-12. Keep the named invitations list present when empty, with the bilingual empty message in a sibling paragraph. This preserves the list for navigation and gives it an accurate item count.
 - 2026-12-12. A direct visit to password reset without an email provider uses the same sheet and heading, with its existing sign-in link. Code entry still depends on the provider.
 - 2026-12-12. Put the runtime build label in the page document so it comes from the copy that served the page, including behind the proxy. Operators can reuse the same image with a different label.
+- 2026-12-12. Trim surrounding whitespace and lowercase the label once for both languages. Keep it inside the home link so the label and brand stay together on desktop and phone.

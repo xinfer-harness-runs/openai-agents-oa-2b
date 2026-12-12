@@ -57,6 +57,12 @@ header {
   text-decoration: none;
   color: var(--ink);
 }
+.brand small {
+  font: 400 12px/1.2 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+  letter-spacing: normal;
+  white-space: nowrap;
+  color: #6b6e68;
+}
 .brand b {
   width: 34px;
   aspect-ratio: 1;
