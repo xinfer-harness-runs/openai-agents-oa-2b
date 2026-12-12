@@ -48,3 +48,27 @@ test('two people join a private table and play with two model seats',async({page
     expect(acted).toBe(true)
   } finally {await friend.close()}
 })
+
+test('Add bot fills the lowest free seat when the host sees an older seat list', async ({ page, request }) => {
+  const credentials = { email: randomUUID() + '@example.org', password: 'longpassword', displayName: 'Host' }
+  await request.post('/api/signup', { data: credentials })
+  const signin = await request.post('/api/signin', { data: credentials })
+  const { token } = await signin.json()
+  const headers = { Authorization: 'Bearer ' + token }
+  const created = await request.post('/api/tables', { headers, data: { private: true, roomVoice: false } })
+  const { tableId } = await created.json()
+  const path = '/api/tables/' + tableId
+  const initial = await (await request.get(path, { headers })).json()
+  await page.addInitScript(token => localStorage.setItem('session', token), token)
+  await page.route('**' + path, route => route.fulfill({ json: initial }))
+  await page.goto('/tables/' + tableId)
+  await expect(page.getByRole('listitem').nth(1)).toContainText('empty')
+  const occupied = await request.post(path + '/seats/1/ai', { headers, data: { kind: 'model' } })
+  expect(occupied.ok()).toBe(true)
+
+  const added = page.waitForResponse(response => response.url().endsWith('/ai') && response.request().method() === 'POST')
+  await page.getByRole('button', { name: 'Add bot' }).click()
+  expect((await added).status()).toBe(200)
+  const updated = await (await request.get(path, { headers })).json()
+  expect(updated.seats.slice(1)).toEqual(['model', 'bot', 'empty'])
+})

@@ -31,3 +31,4 @@ Decisions made while building, newest last. For each: the date, the decision, an
 - 2026-12-12. Put the runtime build label in the page document so it comes from the copy that served the page, including behind the proxy. Operators can reuse the same image with a different label.
 - 2026-12-12. Trim surrounding whitespace and lowercase the label once for both languages. Keep it inside the home link so the label and brand stay together on desktop and phone.
 - 2026-12-12. Register a seat for broadcasts and send its initial state together in the table’s move queue. A connection arriving during a save then sees the committed turn once, and a player acting on each state sends one move for that turn.
+- 2026-12-12. For the lobby’s Add bot and Add AI player buttons, choose the lowest empty seat on the owning server inside the table queue. A guest can take a seat between the host’s last poll and the click. Requests naming a specific seat still check that seat.

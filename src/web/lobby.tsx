@@ -74,7 +74,7 @@ export function LobbyPage({t,config}:{t:Translate,config:Config}){
         {invited&&<span role="status">{t('Invitation sent','已发送邀请')}</span>}
       </form>
       <div className="actions">{(['bot','model'] as const).map(kind=><button key={kind} disabled={busy||empty<0}
-        onClick={()=>act('seats/'+empty+'/ai',{kind})}>{kind==='bot'?t('Add bot','添加机器人'):t('Add AI player','添加AI玩家')}</button>)}</div>
+        onClick={()=>act('seats/next/ai',{kind})}>{kind==='bot'?t('Add bot','添加机器人'):t('Add AI player','添加AI玩家')}</button>)}</div>
       <button className="gold" disabled={busy||empty>=0} onClick={()=>act('start')}>{t('Start match','开始比赛')}</button></>:
       table.seat<0?<button className="gold" disabled={busy} onClick={()=>act('join')}>{t('Join','加入')}</button>:<p>{t('Waiting for the host to start the match.','等待桌主开始比赛。')}</p>}
     </>}

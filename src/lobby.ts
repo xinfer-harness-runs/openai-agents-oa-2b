@@ -63,10 +63,10 @@ export class Lobby {
         await this.invite(id,p,body.email,host)
         return {}
       }
-      const ai=action.match(/^seats\/([0-3])\/ai$/)
+      const ai=action.match(/^seats\/([0-3]|next)\/ai$/)
       if(!ai) throw new HttpError(404)
       if(body.kind!=='bot'&&body.kind!=='model') throw new HttpError(400)
-      const seat=Number(ai[1])
+      const seat=ai[1]==='next' ? seats.indexOf('empty') : Number(ai[1])
       if(seats[seat]!=='empty') throw new HttpError(409)
       await t.change(()=>{seats[seat]=body.kind})
       return {}
